@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b43">
+<title>YS-AUBA MALL | Product Investment Plan</title>
+<style>
+:root {
+  --navy:#071b43;
+  --blue:#102e60;
+  --gold:#e9bd65;
+  --cream:#fff8eb;
+  --text:#182541;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f4efe5;
+  color:var(--text);
+}
+header{
+  background:linear-gradient(130deg,#06132e,#123b78,#07152f);
+  color:white;
+  padding:30px 18px 36px;
+  text-align:center;
+  border-bottom:5px solid var(--gold);
+}
+.logo{
+  font-size:17px;
+  font-weight:bold;
+  color:var(--gold);
+  letter-spacing:3px;
+}
+header h1{
+  font-size:clamp(30px,6vw,55px);
+  color:#f4d58f;
+  margin:18px 0 8px;
+  text-shadow:0 3px 8px #000;
+}
+header h2{
+  display:inline-block;
+  background:linear-gradient(90deg,#c68c35,#ffe5a2,#c68c35);
+  color:#18213a;
+  padding:12px 24px;
+  border-radius:30px;
+  font-size:clamp(14px,3vw,21px);
+}
+header p{color:#dce6f8;letter-spacing:2px;font-size:12px}
+nav{
+  background:#0b2048;
+  padding:14px;
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+nav a{color:#f3d28b;text-decoration:none;font-weight:bold;font-size:13px}
+.container{width:min(1200px,94%);margin:28px auto}
+.section-title{
+  text-align:center;
+  color:#102d59;
+  font-size:27px;
+  margin:15px 0 22px;
+}
+.hero-card{
+  background:linear-gradient(120deg,#09214b,#17467d);
+  color:white;
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:30px 20px;
+  text-align:center;
+  box-shadow:0 8px 25px #10234425;
+}
+.hero-card h2{color:#f3d28b;font-size:29px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:22px 0;
+}
+.stat{
+  background:white;
+  padding:20px 10px;
+  border-radius:12px;
+  text-align:center;
+  border-bottom:3px solid var(--gold);
+}
+.stat strong{display:block;color:#15376a;font-size:23px;margin-top:8px}
+.stat span{font-size:12px;color:#777}
+.table-wrap{
+  overflow-x:auto;
+  background:white;
+  border-radius:14px;
+  box-shadow:0 5px 20px #142a4a15;
+}
+table{border-collapse:collapse;width:100%;min-width:1050px}
+th{
+  background:#102b58;
+  color:#f6d58d;
+  padding:15px 12px;
+  font-size:13px;
+}
+td{
+  padding:13px 12px;
+  text-align:center;
+  border-bottom:1px solid #eee6d9;
+  font-size:13px;
+}
+tr:hover td{background:#fff9ed}
+td:first-child{text-align:left;font-weight:bold}
+.calculator{
+  background:white;
+  border-radius:18px;
+  padding:25px;
+  max-width:720px;
+  margin:auto;
+  border:2px solid var(--gold);
+  box-shadow:0 8px 28px #10234418;
+}
+.calculator label{
+  display:block;
+  font-weight:bold;
+  margin:17px 0 8px;
+  font-size:14px;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #d6d9df;
+  border-radius:8px;
+  font-size:16px;
+  background:white;
+}
+input:focus,select:focus{
+  outline:2px solid #d5ad60;
+}
+.results{
+  margin-top:22px;
+  padding:22px;
+  border-radius:13px;
+  background:linear-gradient(140deg,#081a3d,#153a70);
+  color:white;
+}
+.results h3{color:#f3d18a;margin-top:0}
+.result-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 0;
+  border-bottom:1px solid #ffffff28;
+  font-size:14px;
+}
+.result-row strong{color:#ffe3a1;text-align:right}
+.total{
+  font-size:24px;
+  color:#ffdf91;
+  font-weight:bold;
+  margin:8px 0;
+}
+.small-note{font-size:12px;color:#777;line-height:1.6}
+.notes{
+  background:#fff;
+  border-radius:15px;
+  padding:24px;
+  line-height:1.8;
+}
+.notes li{margin:12px 0}
+.notice{
+  padding:17px;
+  background:#fff4d9;
+  border-left:4px solid #c28b36;
+  border-radius:7px;
+  font-size:13px;
+  line-height:1.6;
+}
+footer{
+  background:#061735;
+  color:white;
+  text-align:center;
+  padding:30px 15px;
+  margin-top:45px;
+}
+footer strong{color:#f3d18a}
+@media(max-width:650px){
+  .stats{grid-template-columns:1fr}
+  .calculator{padding:17px}
+  header{padding:25px 12px}
+  nav{gap:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">YS-AUBA | SMART PRODUCTS · BETTER LIFE</div>
+  <h1>YS-AUBA MALL</h1>
+  <h2>PRODUCT INVESTMENT INCOME PLAN</h2>
+  <p>INVEST IN QUALITY · SHARE A BETTER TOMORROW</p>
+</header>
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#products">PRODUCT PLANS</a>
+  <a href="#calculator">CALCULATOR</a>
+  <a href="#notes">PROJECT NOTES</a>
+</nav>
+
+<main class="container">
+
+<section id="home">
+  <div class="hero-card">
+    <h2>Innovation · Sharing · Win-Win</h2>
+    <p>Welcome to YS-AUBA Mall</p>
+    <p>Explore the product plan figures and use our
+    calculator to estimate the returns shown in the plan.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span>Available Products</span>
+      <strong>12</strong>
+    </div>
+    <div class="stat">
+      <span>Starting Amount</span>
+      <strong>$100</strong>
+    </div>
+    <div class="stat">
+      <span>Currency</span>
+      <strong>USD</strong>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+<h2 class="section-title">Product Investment Plans</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Amount</th>
+<th>Daily Rate</th>
+<th>Cycle</th>
+<th>Bonus</th>
+<th>Limit</th>
+<th>Total Return</th>
+<th>Actual Income</th>
+<th>Upline Commission</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody id="productTable"></tbody>
+</table>
+</div>
+</section>
+
+<section id="calculator">
+<h2 class="section-title">Investment Calculator</h2>
+<div class="calculator">
+
+<h3 style="color:#15366b">Calculate Your Projected Return</h3>
+<p class="small-note">
+Select a product and quantity to calculate the figures
+based on the supplied YS-AUBA poster.
+</p>
+
+<label for="product">Select Product</label>
+<select id="product"></select>
+
+<label for="quantity">Purchase Quantity</label>
+<input id="quantity" type="number" value="1" min="1" max="1">
+
+<div class="results">
+<h3>Calculation Results</h3>
+
+<div class="result-row">
+<span>Product</span><strong id="productName">-</strong>
+</div>
+<div class="result-row">
+<span>Purchase Quantity</span><strong id="qtyResult">1</strong>
+</div>
+<div class="result-row">
+<span>Total Investment</span><strong id="investment">$0.00</strong>
+</div>
+<div class="result-row">
+<span>Purchase Bonus</span><strong id="bonus">$0.00</strong>
+</div>
+<div class="result-row">
+<span>Estimated Cycle Profit</span><strong id="profit">$0.00</strong>
+</div>
+<div class="result-row">
+<span>Estimated Actual Income</span><strong id="income">$0.00</strong>
+</div>
+<div class="result-row">
+<span>Upline Commission</span><strong id="commission">$0.00</strong>
+</div>
+<div class="result-row">
+<span>Points</span><strong id="points">0</strong>
+</div>
+<div class="result-row">
+<span>Gross Total Return</span><strong id="gross">$0.00</strong>
+</div>
+<div class="result-row">
+<span>Illustrative 5% Withdrawal Fee</span><strong id="fee">$0.00</strong>
+</div>
+<hr>
+<p>Estimated Amount After Withdrawal Fee</p>
+<div class="total" id="net">$0.00</div>
+</div>
+
+<p class="small-note">
+Formula: Investment × Daily Rate × Cycle Days + Purchase Bonus.
+The 5% fee is calculated on the projected gross withdrawal amount.
+</p>
+</div>
+</section>
+
+<section id="notes">
+<h2 class="section-title">YS-AUBA Mall Project Notes</h2>
+<div class="notes">
+<ol>
+<li>
+A 5% platform operation service fee is stated to be
+charged on the withdrawal amount.
+</li>
+<li>
+Project cycles are calculated using calendar days,
+including weekends and statutory holidays.
+</li>
+<li>
+The poster states that the corresponding purchase
+bonus is credited together with principal and earnings
+after the project cycle ends.
+</li>
+<li>
+The poster states a 7% referral reward for each
+directly invited L1 employee who successfully
+participates in a project.
+</li>
+</ol>
+</div>
+</section>
+
+<section style="margin-top:25px">
+<div class="notice">
+<strong>Important financial disclosure:</strong>
+The rates, bonuses, commissions and returns displayed
+on this website are figures reproduced from the supplied
+YS-AUBA promotional poster. They have not been independently
+verified and are not guaranteed returns. This calculator
+provides arithmetic illustrations only, not investment advice
+or confirmation that funds or withdrawals are available.
+Please independently verify the operator, legal registration,
+product ownership, investment terms and withdrawal arrangements
+before sending money.
+</div>
+</section>
+
+</main>
+
+<footer>
+  <strong>YS-AUBA MALL</strong>
+  <p>Technology Drives A Better Tomorrow</p>
+  <p>Quality Products · Global Sharing · A Better Tomorrow</p>
+  <small>© <span id="year"></span> YS-AUBA Mall</small>
+</footer>
+
+<script>
+const products = [
+ {name:"New User Gift Pack",amount:100,rate:1.98,days:3,bonus:20,limit:1,commission:0,points:0},
+ {name:"YS - Gloves",amount:100,rate:1.05,days:5,bonus:10,limit:1,commission:7,points:1},
+ {name:"YS - Glasses",amount:320,rate:1.09,days:10,bonus:35,limit:2,commission:22.4,points:1},
+ {name:"YS - Helmet",amount:700,rate:0.94,days:15,bonus:60,limit:1,commission:49,points:3},
+ {name:"YS - Bike Computer",amount:900,rate:0.89,days:20,bonus:100,limit:1,commission:63,points:3},
+ {name:"YS - Heart Rate Strap",amount:1550,rate:1.17,days:32,bonus:130,limit:1,commission:108.5,points:4},
+ {name:"YS - Action Camera",amount:2200,rate:1.13,days:45,bonus:210,limit:3,commission:154,points:6},
+ {name:"YS - Shared Power Bank",amount:4000,rate:1.29,days:60,bonus:350,limit:2,commission:280,points:10},
+ {name:"YS - Shared Wheelchair",amount:7500,rate:1.20,days:80,bonus:700,limit:2,commission:525,points:15},
+ {name:"YS - Shared Massage Chair",amount:12000,rate:1.33,days:100,bonus:1150,limit:2,commission:840,points:30},
+ {name:"YS - Shared EV Charging Pile",amount:16400,rate:1.21,days:155,bonus:1480,limit:1,commission:1148,points:35},
+ {name:"YS - Shared Car",amount:28700,rate:1.31,days:220,bonus:2600,limit:2,commission:2009,points:50}
+];
+
+const fmt = n => "$" + n.toLocaleString("en-US",{
+ minimumFractionDigits:2,maximumFractionDigits:2
+});
+
+const table = document.getElementById("productTable");
+const selector = document.getElementById("product");
+
+products.forEach((p,i)=>{
+ const profit=p.amount*p.rate/100*p.days;
+ const income=profit+p.bonus;
+ const total=p.amount+income;
+
+ table.innerHTML += `
+ <tr>
+ <td>${p.name}</td>
+ <td>${fmt(p.amount)}</td>
+ <td>${p.rate.toFixed(2)}%</td>
+ <td>${p.days}</td>
+ <td>${fmt(p.bonus)}</td>
+ <td>${p.limit}</td>
+ <td>${fmt(total)}</td>
+ <td>${fmt(income)}</td>
+ <td>${fmt(p.commission)}</td>
+ <td>${p.points}</td>
+ </tr>`;
+
+ selector.innerHTML +=
+ `<option value="${i}">${p.name} - ${fmt(p.amount)}</option>`;
+});
+
+function calculate(){
+ const p=products[Number(selector.value)];
+ const input=document.getElementById("quantity");
+ let qty=Math.floor(Number(input.value));
+
+ if(!Number.isFinite(qty)||qty<1)qty=1;
+ if(qty>p.limit)qty=p.limit;
+ input.value=qty;
+ input.max=p.limit;
+
+ const investment=p.amount*qty;
+ const bonus=p.bonus*qty;
+ const profit=investment*p.rate/100*p.days;
+ const income=bonus+profit;
+ const gross=investment+income;
+ const fee=gross*0.05;
+ const net=gross-fee;
+
+ document.getElementById("productName").textContent=p.name;
+ document.getElementById("qtyResult").textContent=qty;
+ document.getElementById("investment").textContent=fmt(investment);
+ document.getElementById("bonus").textContent=fmt(bonus);
+ document.getElementById("profit").textContent=fmt(profit);
+ document.getElementById("income").textContent=fmt(income);
+ document.getElementById("commission").textContent=fmt(p.commission*qty);
+ document.getElementById("points").textContent=p.points*qty;
+ document.getElementById("gross").textContent=fmt(gross);
+ document.getElementById("fee").textContent=fmt(fee);
+ document.getElementById("net").textContent=fmt(net);
+}
+
+selector.addEventListener("change",()=>{
+ document.getElementById("quantity").value=1;
+ calculate();
+});
+document.getElementById("quantity").addEventListener("input",calculate);
+
+document.getElementById("year").textContent=new Date().getFullYear();
+calculate();
+</script>
+</body>
+</html>
