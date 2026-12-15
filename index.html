@@ -75,6 +75,12 @@ tbody tr:hover td{background:#fff9ed}
 .calendar-day button{width:100%;height:40px;border:0;border-radius:7px;background:transparent;color:inherit;cursor:pointer}
 .calendar-day.today{border:2px solid var(--gold);background:#102b58;color:#ffe3a1;font-weight:800}
 .calendar-day.selected{outline:2px solid #c28b36;outline-offset:1px;font-weight:800}
+.calendar-day.in-range{background:#fff0c9;border-color:#e2bd72;color:#15366b}
+.calendar-day.in-range button{background:#fff0c9;color:#15366b}
+.calendar-day.range-start,.calendar-day.range-end{background:#102b58;border-color:#102b58;color:#ffe3a1;font-weight:800}
+.calendar-day.range-start button,.calendar-day.range-end button{background:#102b58;color:#ffe3a1;font-weight:800}
+.calendar-day.range-start{border-radius:10px 4px 4px 10px}
+.calendar-day.range-end{border-radius:4px 10px 10px 4px}
 .calendar-side{padding:20px;border-radius:14px;background:#f8f4ea}
 .calendar-side h3{margin:0 0 8px;color:#15366b}
 .calendar-side .big-date{font-size:23px;font-weight:800;color:#102b58}
@@ -178,12 +184,15 @@ footer p{margin:6px 0}
       </div>
       <div class="weekdays" aria-hidden="true"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
       <div class="calendar-grid" id="calendarGrid" aria-label="Monthly calendar"></div>
-      <div class="legend"><span><i class="dot"></i> Today</span><span><i class="dot selected-dot"></i> Selected date</span></div>
+      <div class="legend"><span><i class="dot"></i> Today</span><span><i class="dot selected-dot"></i> Selected date</span><span><i class="dot" style="background:#fff0c9;border:1px solid #e2bd72"></i> Project period</span><span><i class="dot" style="background:#102b58;border:1px solid #102b58"></i> Start / end</span></div>
     </div>
     <aside class="calendar-side">
       <h3>Selected date</h3>
       <div class="big-date" id="selectedDateText">-</div>
       <p id="selectedWeekday">-</p>
+      <hr style="border:0;border-top:1px solid #e1d8c8;margin:17px 0">
+      <h3>Project period</h3>
+      <div id="calendarRangeText" class="small-note">Choose a start date in the calculator to mark the project period.</div>
       <hr style="border:0;border-top:1px solid #e1d8c8;margin:17px 0">
       <h3>Today</h3>
       <div id="todayText"></div>
@@ -313,9 +322,9 @@ function updateCycle(){
   ];
   lines.forEach(([label,value])=>{const row=document.createElement("div");const b=document.createElement("strong");b.textContent=label+": ";row.append(b,document.createTextNode(value));$("cycleSummary").appendChild(row);});
 }
-$("product").addEventListener("change",()=>{$("quantity").value=1;calculate();});
+$("product").addEventListener("change",()=>{$("quantity").value=1;calculate();renderCalendar();});
 $("quantity").addEventListener("input",calculate);
-$("startDate").addEventListener("change",updateCycle);
+$("startDate").addEventListener("change",()=>{updateCycle();renderCalendar();});
 $("feeOption").addEventListener("change",calculate);
 $("startDate").value=isoLocal(new Date());
 
@@ -327,12 +336,20 @@ function renderCalendar(){
   $("calendarMonth").textContent=view.toLocaleDateString(undefined,{month:"long",year:"numeric"});
   $("calendarGrid").replaceChildren();
   const offset=new Date(year,month,1).getDay(),count=new Date(year,month+1,0).getDate();
+  const rawStart=$("startDate").value;
+  let rangeStart=null,rangeEnd=null;
+  if(rawStart){const [sy,sm,sd]=rawStart.split("-").map(Number);rangeStart=new Date(sy,sm-1,sd);const cycle=products[Number($("product").value)]||products[0];rangeEnd=addDays(rangeStart,cycle.days);}
+  const rangeStartTime=rangeStart?.getTime(),rangeEndTime=rangeEnd?.getTime();
   for(let i=0;i<offset;i++){const blank=document.createElement("div");blank.className="calendar-day empty";blank.setAttribute("aria-hidden","true");$("calendarGrid").appendChild(blank);}
   for(let day=1;day<=count;day++){
     const date=new Date(year,month,day),cell=document.createElement("div");
     cell.className="calendar-day";
-    if(date.getTime()===today.getTime())cell.classList.add("today");
-    if(date.getTime()===selected.getTime())cell.classList.add("selected");
+    const time=date.getTime();
+    if(time===today.getTime())cell.classList.add("today");
+    if(rangeStartTime!==undefined&&rangeStartTime!==null&&rangeEndTime!==undefined&&rangeEndTime!==null&&time>=rangeStartTime&&time<=rangeEndTime)cell.classList.add("in-range");
+    if(rangeStartTime!==undefined&&time===rangeStartTime)cell.classList.add("range-start");
+    if(rangeEndTime!==undefined&&time===rangeEndTime)cell.classList.add("range-end");
+    if(time===selected.getTime())cell.classList.add("selected");
     const button=document.createElement("button");button.type="button";button.textContent=day;button.setAttribute("aria-label",dateFmt(date));
     button.setAttribute("aria-pressed",String(date.getTime()===selected.getTime()));
     button.addEventListener("click",()=>{selected=date;renderCalendar();});
@@ -341,6 +358,7 @@ function renderCalendar(){
   $("selectedDateText").textContent=selected.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
   $("selectedWeekday").textContent=selected.toLocaleDateString(undefined,{weekday:"long"});
   $("todayText").textContent=dateFmt(today);
+  $("calendarRangeText").textContent=rangeStart&&rangeEnd?`${dateFmt(rangeStart)} to ${dateFmt(rangeEnd)} (${Math.round((rangeEnd-rangeStart)/86400000)+1} days marked, inclusive).`: "Choose a start date in the calculator to mark the project period.";
 }
 $("previousMonth").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCalendar();});
 $("nextMonth").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCalendar();});
