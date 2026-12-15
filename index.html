@@ -125,10 +125,8 @@ footer p{margin:6px 0}
 </section>
 
 <section id="products">
-  <h2 class="section-title">Explore All 12 Products</h2>
-  <p class="small-note" style="text-align:center">Product images are illustrative visual references; actual supplied product models may differ.</p>
+  <h2 class="section-title">Product Table</h2>
   <div class="panel">
-    <div id="productGallery" class="product-gallery" aria-label="YS-AUBA product images"></div>
     <div class="toolbar">
       <input id="productSearch" type="search" placeholder="Search products…" aria-label="Search products">
       <span class="small-note" id="productCount">12 products listed</span>
@@ -248,18 +246,6 @@ const dateFmt = d => d.toLocaleDateString(undefined,{weekday:"long",year:"numeri
 const isoLocal = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const addDays = (date,days) => {const d=new Date(date.getFullYear(),date.getMonth(),date.getDate());d.setDate(d.getDate()+days);return d;};
 
-function buildProductGallery(){
-  const gallery=$("productGallery");gallery.replaceChildren();
-  products.forEach(p=>{
-    const card=document.createElement("article");card.className="product-card";
-    const img=document.createElement("img");img.src=p.image;img.alt=p.name+" product image";img.loading="lazy";
-    const info=document.createElement("div");info.className="product-info";
-    const title=document.createElement("h3");title.textContent=p.name;
-    const amount=document.createElement("p");amount.textContent=fmt(p.amount)+" USD · "+p.days+" day cycle";
-    info.append(title,amount);card.append(img,info);gallery.appendChild(card);
-  });
-}
-
 function buildProductTable(filter=""){
   const body=$("productTable");body.replaceChildren();
   const matches=products.filter(p=>p.name.toLowerCase().includes(filter.toLowerCase()));
@@ -276,7 +262,6 @@ function buildProductTable(filter=""){
 }
 products.forEach((p,i)=>{const option=document.createElement("option");option.value=String(i);option.textContent=`${p.name} — ${fmt(p.amount)}`;$("product").appendChild(option);});
 $("productSearch").addEventListener("input",e=>buildProductTable(e.target.value));
-buildProductGallery();
 buildProductTable();
 
 function calculate(){
