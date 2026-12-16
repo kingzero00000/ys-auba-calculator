@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1c3b">
+<title>20 Account Savings Plan | 2026–2027</title>
+<style>
+:root{--navy:#0b1c3b;--blue:#183d70;--gold:#e6bd70;--paper:#f4f1e9;--ink:#17243b;--muted:#69758a;--line:#e6e0d4;--green:#247653}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{padding:34px 18px 38px;text-align:center;color:#fff;background:linear-gradient(130deg,#07152f,#173e73);border-bottom:5px solid var(--gold)}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}h1{margin:10px 0 4px;font-size:clamp(30px,6vw,48px);color:#f5d995}header p{margin:5px 0;color:#d9e4f5}
+main{width:min(1100px,94%);margin:26px auto 50px}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.metric,.panel,.account{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 22px #12233c0c}
+.metric{padding:17px;text-align:center;border-bottom:3px solid var(--gold)}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;color:var(--blue);font-size:clamp(19px,3vw,26px);margin-top:5px}
+.panel{padding:20px;margin:18px 0}.panel h2{margin:0 0 14px;color:var(--blue);font-size:21px}
+.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}.field input{width:100%;padding:11px;border:1px solid #cfd5df;border-radius:8px;font:inherit}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0}.daily-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.daily-line strong{color:var(--blue)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.toolbar h2{margin:0}.toolbar button{background:var(--navy);color:#f5d995;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+.accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.account{padding:16px}.account-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.account-head h3{margin:0;color:var(--blue);font-size:17px}.target{font-size:11px;color:var(--muted)}
+.account label{display:block;font-size:12px;font-weight:700;margin:9px 0 5px}.account input[type=number]{width:100%;padding:10px;border:1px solid #cfd5df;border-radius:8px;font:inherit}.bonus-toggle{display:flex!important;align-items:center;gap:8px;font-weight:500!important}.bonus-toggle input{width:17px;height:17px;accent-color:var(--green)}
+.progress{height:9px;background:#eceff3;border-radius:20px;overflow:hidden;margin:12px 0 5px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1d684c,#56a77f);border-radius:20px}.progress-text{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+footer{text-align:center;background:#07152f;color:#dbe5f4;padding:24px 15px}footer strong{color:var(--gold)}
+@media(max-width:760px){.summary{grid-template-columns:repeat(2,1fr)}.settings{grid-template-columns:1fr}.accounts{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">PERSONAL SAVINGS TRACKER</div><h1>20 Account Savings Plan</h1><p>2026–2027 · One plan · Twenty account targets</p></header>
+<main>
+<section class="summary" aria-label="Plan summary">
+<div class="metric"><span>Combined target</span><strong id="combinedTarget">$50,000.00</strong></div>
+<div class="metric"><span>Total saved so far</span><strong id="totalSaved">$0.00</strong></div>
+<div class="metric"><span>Remaining to target</span><strong id="remaining">$50,000.00</strong></div>
+<div class="metric"><span>Overall progress</span><strong id="overallProgress">0%</strong></div>
+</section>
+<section class="panel">
+<h2>Plan settings</h2>
+<div class="settings">
+<div class="field"><label for="daily">Daily collection per account ($)</label><input id="daily" type="number" min="0" step=".01" value="71"></div>
+<div class="field"><label for="deduction">Deduction (%)</label><input id="deduction" type="number" min="0" max="100" step=".1" value="30"></div>
+<div class="field"><label for="target">Target per account ($)</label><input id="target" type="number" min="0" step=".01" value="2500"></div>
+</div>
+<div style="margin-top:15px;padding:14px;background:#f8f5ed;border-radius:10px">
+<div class="daily-line"><span>Net daily collection per account after deduction</span><strong id="netDaily">$49.70</strong></div>
+<div class="daily-line"><span>Combined gross daily collection (20 accounts)</span><strong id="grossDaily">$1,420.00</strong></div>
+<div class="daily-line"><span>Combined net daily collection (20 accounts)</span><strong id="netCombined">$994.00</strong></div>
+<div class="daily-line"><span>Bonus available where applicable</span><strong>$375.00 per selected account</strong></div>
+</div>
+<p class="note">The 30% deduction is applied to the daily collection amount. Bonus is tracked separately and is added only to accounts where you tick the bonus option. Change the settings above to recalculate the plan.</p>
+</section>
+<section class="panel">
+<div class="toolbar"><h2>Account progress</h2><button id="reset" type="button">Reset all entries</button></div>
+<p class="note">Enter the amount already saved for each account. Select the $375 bonus box only where it applies. Your entries are saved in this browser on this device.</p>
+<div class="accounts" id="accounts"></div>
+</section>
+</main>
+<footer><strong>20 ACCOUNT SAVINGS PLAN</strong><div>2026–2027 · Progress tracker</div></footer>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),money=n=>'$'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const KEY='twentyAccountSavingsPlan2026_2027_v1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){state={}}
+const accountRoot=$('accounts');
+for(let i=1;i<=20;i++){
+ const saved=state[i]||{amount:0,bonus:false};
+ const card=document.createElement('article');card.className='account';card.dataset.account=i;
+ card.innerHTML='<div class="account-head"><h3>Account '+i+'</h3><span class="target">Target: <b class="target-value">$2,500.00</b></span></div><label for="amount'+i+'">Amount saved ($)</label><input id="amount'+i+'" type="number" min="0" step=".01" value="'+Math.max(0,Number(saved.amount)||0)+'"><label class="bonus-toggle"><input id="bonus'+i+'" type="checkbox" '+(saved.bonus?'checked':'')+'> $375 bonus applies to this account</label><div class="progress"><i id="bar'+i+'"></i></div><div class="progress-text"><span id="progress'+i+'">0% complete</span><strong id="left'+i+'">$2,500.00 remaining</strong></div>';
+ accountRoot.appendChild(card);
+}
+function persist(){const data={};for(let i=1;i<=20;i++)data[i]={amount:Math.max(0,Number($('amount'+i).value)||0),bonus:$('bonus'+i).checked};try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function update(){
+ const daily=Math.max(0,Number($('daily').value)||0),deduction=Math.min(100,Math.max(0,Number($('deduction').value)||0)),target=Math.max(0,Number($('target').value)||0),net=daily*(1-deduction/100);
+ $('netDaily').textContent=money(net);$('grossDaily').textContent=money(daily*20);$('netCombined').textContent=money(net*20);
+ document.querySelectorAll('.target-value').forEach(el=>el.textContent=money(target));
+ let total=0;
+ for(let i=1;i<=20;i++){const amount=Math.max(0,Number($('amount'+i).value)||0),bonus=$('bonus'+i).checked?375:0,credited=amount+bonus;total+=credited;const pct=target>0?Math.min(100,credited/target*100):0;$('bar'+i).style.width=pct+'%';$('progress'+i).textContent=pct.toFixed(1)+'% complete'+($('bonus'+i).checked?' · includes bonus':'');$('left'+i).textContent=money(Math.max(0,target-credited))+' remaining';}
+ const combined=target*20,progress=combined>0?Math.min(100,total/combined*100):0;
+ $('combinedTarget').textContent=money(combined);$('totalSaved').textContent=money(total);$('remaining').textContent=money(Math.max(0,combined-total));$('overallProgress').textContent=progress.toFixed(1)+'%';
+}
+for(let i=1;i<=20;i++){ $('amount'+i).addEventListener('input',()=>{persist();update()});$('bonus'+i).addEventListener('change',()=>{persist();update()});}
+['daily','deduction','target'].forEach(id=>$(id).addEventListener('input',update));
+$('reset').addEventListener('click',()=>{if(!confirm('Reset all 20 account amounts and bonus selections?'))return;for(let i=1;i<=20;i++){$('amount'+i).value=0;$('bonus'+i).checked=false;}persist();update();});
+update();
+})();
+</script>
+</body></html>
