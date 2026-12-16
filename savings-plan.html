@@ -21,12 +21,11 @@ section{margin:0 0 30px}.heading{text-align:center;color:#102d59;font-size:25px;
 .tree-root{position:relative;width:min(260px,90%);margin:0 auto;padding:18px 20px;text-align:center;background:linear-gradient(135deg,#071b43,#17477f);color:#ffe3a1;border:2px solid #d8ad5b;border-radius:15px;box-shadow:0 12px 28px #071b4325}
 .tree-root strong{display:block;font-size:23px;letter-spacing:.3px}.tree-root span,.tree-node span{display:block;font-size:12px;opacity:.82}
 .tree-trunk{width:2px;height:30px;margin:0 auto;background:#c49a55}
-.tree-branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;position:relative;padding-top:22px}
+.tree-branches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px;position:relative;padding-top:22px}
 .tree-branches:before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:2px;background:#c49a55}
 .tree-node{position:relative;min-width:0;padding:14px 10px;text-align:center;background:#fff;border:1px solid #d8e0ec;border-top:4px solid #5479a8;border-radius:12px;color:#15366b;box-shadow:0 5px 16px #1023440d}
 .tree-node:before{content:"";position:absolute;top:-24px;left:50%;width:2px;height:20px;background:#c49a55}
 .tree-node strong{display:block;font-size:14px}.tree-node.person{background:#fff7e6;border-color:#dfc17e;border-top-color:#c28b36}
-.tree-branches > .person{grid-column:1/-1}
 .tree-parent{min-width:0}
 .subtree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px;padding-top:13px;border-top:1px solid #e5eaf1}
 .subtree .tree-node{padding:10px 6px;border-top-width:3px;box-shadow:none}
@@ -44,7 +43,7 @@ section{margin:0 0 30px}.heading{text-align:center;color:#102d59;font-size:25px;
 .tree-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:0}
 .tree-branches:before,.tree-trunk{display:none}
 .tree-node:before{display:none}
-.tree-branches > .person{grid-column:1/-1}
+
 .tree-node.person > .subtree{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tree-node.person > .subtree > .tree-parent{grid-column:1/-1}
 .tree-node.person > .subtree > .tree-parent > .subtree{grid-template-columns:repeat(2,minmax(0,1fr))}
