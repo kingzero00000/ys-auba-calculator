@@ -16,6 +16,19 @@ main{width:min(1180px,94%);margin:26px auto 48px}.hero{padding:24px;text-align:c
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0 28px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px #10234412}.stat{padding:16px 12px;text-align:center;border-bottom:3px solid var(--gold)}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;margin-top:4px;color:#15376a;font-size:clamp(19px,3vw,26px)}
 section{margin:0 0 30px}.heading{text-align:center;color:#102d59;font-size:25px;margin:12px 0 15px}.panel{padding:20px}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}input,select,button{font:inherit}input,select{padding:11px 12px;border:1px solid #d6d9df;border-radius:9px;background:#fff;color:var(--ink)}.toolbar input{min-width:200px;flex:1}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;min-width:760px;border-collapse:collapse}th{padding:12px 10px;background:#102b58;color:#f6d58d;font-size:12px;white-space:nowrap}td{padding:11px 10px;border-bottom:1px solid #eee6d9;text-align:center;font-size:13px;white-space:nowrap}td:first-child{text-align:left;font-weight:700}tbody tr:hover{background:#fff9ed}.positive{color:var(--green);font-weight:700}.negative{color:var(--red);font-weight:700}.muted{color:var(--muted);font-size:12px}
 .calendar-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);gap:16px}.calendar{padding:16px;background:#fff;border:1px solid var(--line);border-radius:14px}.cal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.cal-top h3{margin:0;color:#15366b;text-align:center}.cal-nav,.btn{border:0;border-radius:8px;padding:9px 13px;background:#102b58;color:#ffe3a1;font-weight:700;cursor:pointer}.cal-nav{font-size:20px;min-width:40px}.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.weekdays div{padding:6px 1px;color:#15366b;font-size:11px;font-weight:800}.day{min-height:48px;border:1px solid #eee6d9;border-radius:8px;background:#fffdfa;padding:4px 2px;cursor:pointer;color:var(--ink)}.day.empty{border-color:transparent;background:transparent;cursor:default}.day .num{font-weight:700}.day .count{display:block;font-size:10px;color:#15366b}.day.active{background:#fff0c9;border-color:#d7ad5d}.day.selected{outline:2px solid #102b58}.day.start,.day.end{background:#102b58;color:#ffe3a1;border-color:#102b58}.day.start .count,.day.end .count{color:#fff}.side{padding:18px;border-radius:14px;background:#f8f4ea}.side h3{margin:0 0 7px;color:#15366b}.side .date{font-size:21px;font-weight:800;color:#102b58}.side ul{padding-left:19px}.side li{margin:7px 0;font-size:13px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:11px}.key{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;background:#fff0c9;border:1px solid #d7ad5d}.key.edge{background:#102b58;border-color:#102b58}.key.today{background:white;border:2px solid var(--gold)}
+
+.tree-panel{padding:24px;background:linear-gradient(145deg,#fff,#f8f4ea);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tree-root{width:min(230px,90%);margin:0 auto;padding:15px;text-align:center;background:#102b58;color:#ffe3a1;border:2px solid var(--gold);border-radius:13px;box-shadow:0 7px 18px #102b5820}
+.tree-root strong{display:block;font-size:21px}.tree-root span,.tree-node span{display:block;font-size:12px;opacity:.88}
+.tree-trunk{width:3px;height:28px;margin:0 auto;background:#bd914b}
+.tree-branches{display:grid;grid-template-columns:repeat(5,minmax(105px,1fr));gap:10px;position:relative;padding-top:18px}
+.tree-branches:before{content:"";position:absolute;top:0;left:10%;right:10%;height:2px;background:#bd914b}
+.tree-node{position:relative;padding:13px 8px;text-align:center;background:#fff;border:1px solid #dfc58f;border-top:4px solid #bd914b;border-radius:11px;color:#15366b;box-shadow:0 5px 15px #10234410}
+.tree-node:before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:18px;background:#bd914b}
+.tree-node strong{display:block;font-size:14px}.tree-node.person{background:#fff4d9;border-color:#d7ad5d}
+.tree-note{margin:16px 0 0;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:760px){.tree-panel{padding:17px 10px}.tree-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:0}.tree-branches:before,.tree-trunk{display:none}.tree-node:before{display:none}.tree-node:last-child{grid-column:1/-1;max-width:calc(50% - 6px);width:100%;justify-self:center}}
+
 .details{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.account-card{padding:15px;border:1px solid var(--line);border-radius:12px;background:#fff}.account-card h3{margin:0 0 8px;color:#15366b}.account-card .amount{font-size:22px;font-weight:800;color:#102b58}.account-card p{margin:5px 0;font-size:13px}.account-card .segments{padding-top:9px;margin-top:9px;border-top:1px solid var(--line)}.notice{padding:15px;background:#fff4d9;border-left:4px solid #c28b36;border-radius:8px;font-size:13px;line-height:1.7}.progress{height:10px;background:#e9e6df;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#b78331,#f1d18a)}
 footer{padding:24px 15px;text-align:center;background:#061735;color:#fff}footer strong{color:#f3d18a}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.calendar-layout{grid-template-columns:1fr}.panel{padding:13px}.details{grid-template-columns:1fr}.day{min-height:43px}.weekdays,.days{gap:3px}}
@@ -25,7 +38,7 @@ footer{padding:24px 15px;text-align:center;background:#061735;color:#fff}footer 
 </head>
 <body>
 <header><div class="kicker">PERSONAL COLLECTION & SAVINGS TRACKER</div><h1>MY 20 ACCOUNT PLAN</h1><p>2026–2027 · Daily collection $71 · 30% deduction</p></header>
-<nav><a href="#overview">OVERVIEW</a><a href="#accounts">ACCOUNT SUMMARY</a><a href="#calendar">COLLECTION CALENDAR</a><a href="#breakdown">ACCOUNT DETAILS</a></nav>
+<nav><a href="#overview">OVERVIEW</a><a href="#tree">ACCOUNT TREE</a><a href="#accounts">ACCOUNT SUMMARY</a><a href="#calendar">COLLECTION CALENDAR</a><a href="#breakdown">ACCOUNT DETAILS</a></nav>
 <main>
 <section id="overview">
 <div class="hero"><h2>Build Towards $50,000</h2><p>Track the planned collection periods, account-by-account projections and overlapping dates in one place. The figures below reproduce the amounts supplied in your plan.</p></div>
@@ -37,6 +50,23 @@ footer{padding:24px 15px;text-align:center;background:#061735;color:#fff}footer 
 </div>
 <div class="panel"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>Projected target coverage</strong><strong>130.25%</strong></div><div class="progress"><span></span></div><p class="muted">20 accounts · Target per account $2,500 · Bonus $375 where applicable · Daily collection $71</p></div>
 </section>
+
+<section id="tree">
+<h2 class="heading">Joseph’s Account Tree</h2>
+<div class="tree-panel">
+<div class="tree-root"><strong>Joseph</strong><span>Starting point</span></div>
+<div class="tree-trunk"></div>
+<div class="tree-branches" aria-label="Branches under Joseph">
+<div class="tree-node"><strong>Account 1</strong><span>Branch 1</span></div>
+<div class="tree-node"><strong>Account 2</strong><span>Branch 2</span></div>
+<div class="tree-node"><strong>Account 3</strong><span>Branch 3</span></div>
+<div class="tree-node"><strong>Account 4</strong><span>Branch 4</span></div>
+<div class="tree-node person"><strong>Christine</strong><span>Separate branch</span></div>
+</div>
+<p class="tree-note">Christine is shown as her own branch under Joseph, separate from Accounts 1–4.</p>
+</div>
+</section>
+
 <section id="accounts">
 <h2 class="heading">Master Account Summary</h2>
 <div class="panel">
