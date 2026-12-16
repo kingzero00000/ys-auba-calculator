@@ -26,6 +26,15 @@ section{margin:0 0 30px}.heading{text-align:center;color:#102d59;font-size:25px;
 .tree-node{position:relative;padding:13px 8px;text-align:center;background:#fff;border:1px solid #dfc58f;border-top:4px solid #bd914b;border-radius:11px;color:#15366b;box-shadow:0 5px 15px #10234410}
 .tree-node:before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:18px;background:#bd914b}
 .tree-node strong{display:block;font-size:14px}.tree-node.person{background:#fff4d9;border-color:#d7ad5d}
+
+.tree-parent{grid-column:span 1}
+.subtree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid #dfc58f}
+.subtree .tree-node{padding:8px 5px;border-top-width:2px;box-shadow:none}
+.subtree .tree-node strong{font-size:12px}
+.subtree .tree-node span{font-size:10px}
+.subtree .tree-node:before{display:none}
+@media(max-width:760px){.tree-parent{grid-column:1/-1}.subtree{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 .tree-note{margin:16px 0 0;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:760px){.tree-panel{padding:17px 10px}.tree-branches{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:0}.tree-branches:before,.tree-trunk{display:none}.tree-node:before{display:none}.tree-node:last-child{grid-column:1/-1;max-width:calc(50% - 6px);width:100%;justify-self:center}}
 
@@ -57,7 +66,14 @@ footer{padding:24px 15px;text-align:center;background:#061735;color:#fff}footer 
 <div class="tree-root"><strong>Joseph</strong><span>Starting point</span></div>
 <div class="tree-trunk"></div>
 <div class="tree-branches" aria-label="Branches under Joseph">
-<div class="tree-node"><strong>Account 1</strong><span>Branch 1</span></div>
+<div class="tree-node tree-parent"><strong>Account 1</strong><span>Branch 1 · 5 sub-accounts</span>
+<div class="subtree" aria-label="Accounts under Account 1">
+<div class="tree-node"><strong>Account 5</strong><span>Under Account 1</span></div>
+<div class="tree-node"><strong>Account 6</strong><span>Under Account 1</span></div>
+<div class="tree-node"><strong>Account 7</strong><span>Under Account 1</span></div>
+<div class="tree-node"><strong>Account 8</strong><span>Under Account 1</span></div>
+<div class="tree-node"><strong>Account 9</strong><span>Under Account 1</span></div>
+</div></div>
 <div class="tree-node"><strong>Account 2</strong><span>Branch 2</span></div>
 <div class="tree-node"><strong>Account 3</strong><span>Branch 3</span></div>
 <div class="tree-node"><strong>Account 4</strong><span>Branch 4</span></div>
